@@ -207,27 +207,34 @@ export default function AnswerScreen({ navigation, route }) {
                 <Text style={styles.infographicText}>Visual</Text>
               </View>
 
-              <TouchableOpacity
-                onPress={() => {
-                  if (question.sourceUrl) Linking.openURL(question.sourceUrl);
-                }}
-              >
-                <Text style={styles.sourceText}>Source: {question.source}</Text>
-              </TouchableOpacity>
+              {/* Source (hidden if the sheet has no source for this question) */}
+              {!!question.source && (
+                <TouchableOpacity
+                  onPress={() => {
+                    if (question.sourceUrl) Linking.openURL(question.sourceUrl);
+                  }}
+                >
+                  <Text style={styles.sourceText}>
+                    Source: {question.source}
+                  </Text>
+                </TouchableOpacity>
+              )}
 
-              {/* Explanation */}
-              <TouchableOpacity
-                style={styles.explanationToggle}
-                onPress={() => setShowExplanation(!showExplanation)}
-              >
-                <Text style={styles.explanationToggleText}>
-                  Why is this the answer?
-                </Text>
-                <Text style={styles.explanationToggleArrow}>
-                  {showExplanation ? "▲" : "▼"}
-                </Text>
-              </TouchableOpacity>
-              {showExplanation && (
+              {/* Explanation (hidden until one is written in the sheet) */}
+              {!!question.explanation && (
+                <TouchableOpacity
+                  style={styles.explanationToggle}
+                  onPress={() => setShowExplanation(!showExplanation)}
+                >
+                  <Text style={styles.explanationToggleText}>
+                    Why is this the answer?
+                  </Text>
+                  <Text style={styles.explanationToggleArrow}>
+                    {showExplanation ? "▲" : "▼"}
+                  </Text>
+                </TouchableOpacity>
+              )}
+              {!!question.explanation && showExplanation && (
                 <>
                   <Text style={styles.explanationText}>
                     {question.question}

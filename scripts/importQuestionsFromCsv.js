@@ -1,25 +1,62 @@
-// Regenerates data/questions.js from the team's question spreadsheet.
+// Regenerates data/questions.js from the question spreadsheet.
 //
 // Run with: node scripts/importQuestionsFromCsv.js
 //
-// Source of truth is "Climate Questions MASTER SHEET - Accumulative.csv" in the
-// project root (exported from Google Sheets/Excel as CSV). Re-run this any time
-// the sheet is updated - it fully regenerates data/questions.js from the CSV, so
-// don't hand-edit that file directly or your edits will be overwritten.
+// Source of truth is "Climate Questions MASTER SHEET.csv" in the project root
+// (exported from the master sheet as CSV). This script fully rewrites
+// data/questions.js every time, so never hand-edit that file — edit the sheet
+// and re-run this instead.
 //
-// IDs are assigned by CSV row order (1-indexed). Re-running after only adding new
-// rows to the bottom of the sheet keeps existing IDs stable; reordering existing
-// rows will shift IDs.
+// QUESTION IDs: the sheet's "ID" column is each question's permanent identity.
+// Player stats in Supabase (question_attempts.question_id) point at these
+// numbers, so:
+//   - fixing wording / choices / category / difficulty: keep the same ID
+//   - new question: give it the next unused number
+//   - deleted question: never reuse its number
+//   - never renumber existing rows
+// The script refuses to run if an ID is blank, not a whole number, or repeated.
+//
+// Rows that aren't ready yet (difficulty "---"/blank, or category
+// "Uncategorized"/blank/unknown) are skipped and listed in the output, not errors.
 
 const fs = require("fs");
 const path = require("path");
 
-const CSV_PATH = path.join(
-  __dirname,
-  "../Climate Questions MASTER SHEET - Accumulative.csv",
-);
+const CSV_PATH = path.join(__dirname, "../Climate Questions MASTER SHEET.csv");
 const OUTPUT_PATH = path.join(__dirname, "../data/questions.js");
 
+// Sheet category label -> key used in the app (must match constants/categories.js).
+const CATEGORY_KEYS = {
+  Energy: "energy",
+  Transportation: "transportation",
+  "Food & Agriculture": "foodAgriculture",
+  "Built Environments": "builtEnvironment",
+  "Circular Economy": "circularEconomy",
+  Fundamentals: "fundamentals",
+  "Science/Biodiversity": "scienceBiodiversity",
+  Science: "scienceBiodiversity", // merged into Science/Biodiversity
+  "Pop Culture": "popCulture",
+};
+
+// Column headers, matched by how they start so small wording tweaks in the
+// sheet's headers don't break the import.
+const COLUMNS = {
+  id: "ID",
+  question: "Question",
+  a: "Choice A",
+  b: "Choice B",
+  c: "Choice C",
+  d: "Choice D",
+  correct: "Correct choice",
+  source: "Source",
+  category: "Category",
+  difficulty: "Difficulty",
+  visuals: "Visuals",
+  explanation: "Brief explanation",
+};
+
+// Minimal CSV parser: handles quoted fields containing commas, newlines and
+// doubled quotes (""), which the sheet's long explanation cells need.
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -27,9 +64,8 @@ function parseCSV(text) {
   let inQuotes = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
-    const next = text[i + 1];
     if (inQuotes) {
-      if (c === '"' && next === '"') {
+      if (c === '"' && text[i + 1] === '"') {
         field += '"';
         i++;
       } else if (c === '"') {
@@ -47,9 +83,7 @@ function parseCSV(text) {
       rows.push(row);
       row = [];
       field = "";
-    } else if (c === "\r") {
-      // skip
-    } else {
+    } else if (c !== "\r") {
       field += c;
     }
   }
@@ -65,11 +99,11 @@ function normalizeDifficulty(raw) {
   if (v === "easy") return "Easy";
   if (v === "medium") return "Medium";
   if (v === "hard") return "Hard";
-  return null; // untagged ("---" or blank)
+  return null;
 }
 
+// "https://www.epa.gov/gmi/..." -> "epa.gov" (shown as "Source: epa.gov").
 function sourceNameFromUrl(url) {
-  if (!url) return null;
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
@@ -77,142 +111,187 @@ function sourceNameFromUrl(url) {
   }
 }
 
-function jsString(str) {
-  return JSON.stringify(str || "");
+function main() {
+  if (!fs.existsSync(CSV_PATH)) {
+    console.error(`Can't find ${path.basename(CSV_PATH)} in the project root.`);
+    process.exit(1);
+  }
+  const text = fs.readFileSync(CSV_PATH, "utf8").replace(/^﻿/, "");
+  const [header, ...body] = parseCSV(text);
+
+  const col = {};
+  for (const [key, prefix] of Object.entries(COLUMNS)) {
+    const idx = header.findIndex((h) => h.trim().startsWith(prefix));
+    if (idx === -1) {
+      console.error(`Missing column starting with "${prefix}" in the sheet.`);
+      process.exit(1);
+    }
+    col[key] = idx;
+  }
+
+  const errors = [];
+  const skipped = [];
+  const seenIds = new Map();
+  const byCategory = {};
+
+  body.forEach((cells, i) => {
+    const line = i + 2; // spreadsheet row number (header is row 1)
+    const get = (key) => (cells[col[key]] || "").trim();
+    if (cells.every((c) => !c.trim())) return; // fully blank row
+
+    const idRaw = get("id");
+    if (!/^\d+$/.test(idRaw)) {
+      errors.push(`Row ${line}: ID "${idRaw}" is blank or not a whole number`);
+      return;
+    }
+    const id = Number(idRaw);
+    if (seenIds.has(id)) {
+      errors.push(`Row ${line}: ID ${id} is already used on row ${seenIds.get(id)}`);
+      return;
+    }
+    seenIds.set(id, line);
+
+    const difficulty = normalizeDifficulty(get("difficulty"));
+    const categoryLabel = get("category");
+    const category = CATEGORY_KEYS[categoryLabel];
+    if (!difficulty || !category) {
+      const why = [
+        !difficulty && `difficulty "${get("difficulty") || "blank"}"`,
+        !category && `category "${categoryLabel || "blank"}"`,
+      ].filter(Boolean);
+      skipped.push(`ID ${id}: ${why.join(", ")}`);
+      return;
+    }
+
+    const options = ["a", "b", "c", "d"].map(get);
+    const correct = Number(get("correct"));
+    if (options.some((o) => !o)) {
+      errors.push(`ID ${id}: has a blank answer choice`);
+      return;
+    }
+    if (!Number.isInteger(correct) || correct < 0 || correct > 3) {
+      errors.push(`ID ${id}: correct choice "${get("correct")}" isn't 0-3`);
+      return;
+    }
+    if (!get("question")) {
+      errors.push(`ID ${id}: question text is blank`);
+      return;
+    }
+
+    const sourceUrl = get("source").startsWith("http") ? get("source") : null;
+    (byCategory[category] ||= []).push({
+      id,
+      question: get("question"),
+      options,
+      correct,
+      difficulty,
+      explanation: get("explanation") || null,
+      source: sourceUrl ? sourceNameFromUrl(sourceUrl) : get("source") || null,
+      sourceUrl,
+      infographic: get("visuals") || null,
+      category,
+    });
+  });
+
+  if (errors.length) {
+    console.error("Import stopped — fix these in the sheet and re-export:\n");
+    errors.forEach((e) => console.error("  - " + e));
+    console.error("\ndata/questions.js was NOT changed.");
+    process.exit(1);
+  }
+
+  for (const list of Object.values(byCategory)) list.sort((a, b) => a.id - b.id);
+  fs.writeFileSync(OUTPUT_PATH, render(byCategory));
+
+  // Summary
+  const all = Object.values(byCategory).flat();
+  const count = (pred) => all.filter(pred).length;
+  console.log(`Wrote ${all.length} questions to data/questions.js\n`);
+  for (const d of ["Easy", "Medium", "Hard"]) {
+    console.log(`  ${d.padEnd(7)} ${count((q) => q.difficulty === d)}`);
+  }
+  console.log("");
+  for (const [cat, list] of Object.entries(byCategory)) {
+    console.log(`  ${cat.padEnd(20)} ${list.length}`);
+  }
+  console.log(
+    `\n  Missing explanation: ${count((q) => !q.explanation)}` +
+      `   Missing source: ${count((q) => !q.sourceUrl)}`,
+  );
+  if (skipped.length) {
+    console.log(`\nSkipped ${skipped.length} rows that aren't ready yet:`);
+    skipped.forEach((s) => console.log("  - " + s));
+  }
 }
 
-function main() {
-  const csv = fs.readFileSync(CSV_PATH, "utf8");
-  const rows = parseCSV(csv);
-  const header = rows[0];
-  const dataRows = rows.slice(1).filter((r) => r.some((c) => c && c.trim()));
-
-  const col = (name) => header.indexOf(name);
-  const idx = {
-    question: col("Question"),
-    choiceA: col("Choice A"),
-    choiceB: col("Choice B"),
-    choiceC: col("Choice C"),
-    choiceD: col("Choice D"),
-    correct: col("Correct choice (0=A, 1=B, 2=C, 3=D)"),
-    source: col("Source"),
-    categories: col("Categories (use ',' to separate)"),
-    difficulty: col("Difficulty (easy, medium, hard)"),
-    notes: col("Notes"),
-    explanation: col("Brief explanation, Why it matters?"),
-    trailing: header.length - 1, // unlabeled last column - occasional stray source URL
-  };
-
-  const questions = dataRows.map((r, i) => {
-    const options = [
-      r[idx.choiceA],
-      r[idx.choiceB],
-      r[idx.choiceC],
-      r[idx.choiceD],
-    ].map((s) => (s || "").trim());
-    const correctIdx = parseInt((r[idx.correct] || "").trim(), 10);
-    const categories = (r[idx.categories] || "")
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const sourceUrl =
-      (r[idx.source] || "").trim() || (r[idx.trailing] || "").trim() || null;
-
-    return {
-      id: i + 1,
-      question: (r[idx.question] || "").trim(),
-      options,
-      correct: Number.isNaN(correctIdx) ? null : correctIdx,
-      categories: categories.length ? categories : ["Uncategorized"],
-      difficulty: normalizeDifficulty(r[idx.difficulty]),
-      explanation: (r[idx.explanation] || "").trim() || null,
-      source: sourceNameFromUrl(sourceUrl),
-      sourceUrl,
-      infographic: null, // no infographic data in the sheet yet
-      notes: (r[idx.notes] || "").trim() || null,
-    };
+function render(byCategory) {
+  const str = (v) => (v === null ? "null" : JSON.stringify(v));
+  const blocks = Object.entries(byCategory).map(([cat, list]) => {
+    const items = list.map(
+      (q) => `    {
+      id: ${q.id},
+      question: ${str(q.question)},
+      options: [
+${q.options.map((o) => `        ${str(o)},`).join("\n")}
+      ],
+      correct: ${q.correct},
+      difficulty: ${str(q.difficulty)},
+      explanation: ${str(q.explanation)},
+      source: ${str(q.source)},
+      sourceUrl: ${str(q.sourceUrl)},
+      infographic: ${str(q.infographic)},
+      category: ${str(q.category)},
+    },`,
+    );
+    return `  ${cat}: [\n${items.join("\n")}\n  ],`;
   });
 
-  const incomplete = questions.filter(
-    (q) => !q.question || q.options.some((o) => !o) || q.correct === null,
-  );
-  if (incomplete.length) {
-    console.warn(
-      `Warning: ${incomplete.length} row(s) missing question text, an option, or a correct-answer index. These were still imported - check the sheet for gaps.`,
-    );
-  }
+  return `// GENERATED FILE — do not edit by hand.
+// Edit "Climate Questions MASTER SHEET.csv" and run:
+//   node scripts/importQuestionsFromCsv.js
+//
+// Question ids are permanent and unique across ALL categories (they come from
+// the sheet's ID column). Player stats are stored by id, so never reuse one.
 
-  const body = questions
-    .map((q) => {
-      return `  {
-    id: ${q.id},
-    question: ${jsString(q.question)},
-    options: [${q.options.map(jsString).join(", ")}],
-    correct: ${q.correct === null ? "null" : q.correct},
-    categories: [${q.categories.map(jsString).join(", ")}],
-    difficulty: ${q.difficulty ? jsString(q.difficulty) : "null"},
-    explanation: ${q.explanation ? jsString(q.explanation) : "null"},
-    source: ${q.source ? jsString(q.source) : "null"},
-    sourceUrl: ${q.sourceUrl ? jsString(q.sourceUrl) : "null"},
-    infographic: ${q.infographic ? jsString(q.infographic) : "null"},
-    notes: ${q.notes ? jsString(q.notes) : "null"},
-  }`;
-    })
-    .join(",\n");
-
-  const fileContents = `// Auto-generated by scripts/importQuestionsFromCsv.js - do not hand-edit.
-// Source of truth: "Climate Questions MASTER SHEET - Accumulative.csv"
-// Re-run the import script after updating the sheet instead of editing this file directly.
-
-export const questions = [
-${body}
-];
-
-// ---- Helper functions ----
-
-export const getAllQuestions = () => questions;
-
-export const getQuestionsByDifficulty = (difficulty) =>
-  questions.filter((q) => q.difficulty === difficulty);
-
-// Returns { questions, usedFallback }. If there aren't enough tagged questions at the
-// requested difficulty, falls back to the full question pool rather than returning too
-// few (or zero) questions - usedFallback tells the caller to show a heads-up in the UI.
-export const getRandomQuestionsByDifficulty = (difficulty, count) => {
-  const shuffle = (arr) => {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  };
-
-  const tagged = getQuestionsByDifficulty(difficulty);
-  if (tagged.length >= count) {
-    return { questions: shuffle(tagged).slice(0, count), usedFallback: false };
-  }
-  return { questions: shuffle(questions).slice(0, count), usedFallback: true };
+export const questions = {
+${blocks.join("\n\n")}
 };
 
-export const getQuestionById = (id) => questions.find((q) => q.id === id) || null;
+// Helper functions for managing questions
+export const getQuestionsByCategory = (category) => {
+  return questions[category] || [];
+};
 
-export const getTotalQuestionCount = () => questions.length;
+export const getQuestionById = (category, id) => {
+  const categoryQuestions = getQuestionsByCategory(category);
+  return categoryQuestions.find((q) => q.id === id) || null;
+};
 
-export const getQuestionCountByDifficulty = (difficulty) =>
-  getQuestionsByDifficulty(difficulty).length;
-`;
-
-  fs.writeFileSync(OUTPUT_PATH, fileContents);
-  console.log(
-    `Wrote ${questions.length} questions to ${path.relative(process.cwd(), OUTPUT_PATH)}`,
+// Get total question count
+export const getTotalQuestionCount = () => {
+  return Object.values(questions).reduce(
+    (total, category) => total + category.length,
+    0,
   );
+};
 
-  const byDifficulty = { Easy: 0, Medium: 0, Hard: 0, untagged: 0 };
-  questions.forEach((q) => {
-    byDifficulty[q.difficulty || "untagged"]++;
-  });
-  console.log("By difficulty:", byDifficulty);
+// Get question count by category
+export const getQuestionCountByCategory = (category) => {
+  return questions[category] ? questions[category].length : 0;
+};
+
+export const getShuffledQuestionsByDifficulty = (difficulty) => {
+  const pool = Object.values(questions)
+    .flat()
+    .filter((q) => q.difficulty === difficulty);
+  // Fisher-Yates shuffle: swap each item with a random earlier one
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
+};
+`;
 }
 
 main();
