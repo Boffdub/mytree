@@ -21,7 +21,7 @@ export const questions = {
       explanation: null,
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/deploy-led-lighting#overview",
-      infographic: "20%",
+      visual: "20_",
       category: "builtEnvironment",
     },
     {
@@ -38,7 +38,7 @@ export const questions = {
       explanation: null,
       source: "fws.gov",
       sourceUrl: "https://www.fws.gov/story/2023-09/lights-out-programs-help-migrating-birds",
-      infographic: "heat",
+      visual: "heat",
       category: "builtEnvironment",
     },
     {
@@ -55,7 +55,7 @@ export const questions = {
       explanation: null,
       source: "sciencedirect.com",
       sourceUrl: "http://www.sciencedirect.com/science/article/pii/S0378778810001696",
-      infographic: "80-90%",
+      visual: "80-90_",
       category: "builtEnvironment",
     },
     {
@@ -72,7 +72,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/ac-is-not-the-answer-here%E2%80%99s-what-is",
-      infographic: "reflection",
+      visual: "reflection",
       category: "builtEnvironment",
     },
     {
@@ -89,7 +89,7 @@ export const questions = {
       explanation: null,
       source: "iea.org",
       sourceUrl: "https://www.iea.org/news/air-conditioning-use-emerges-as-one-of-the-key-drivers-of-global-electricity-demand-growth",
-      infographic: "10%",
+      visual: "10_",
       category: "builtEnvironment",
     },
     {
@@ -106,7 +106,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/ac-is-not-the-answer-here%E2%80%99s-what-is",
-      infographic: "76%",
+      visual: "76_",
       category: "builtEnvironment",
     },
     {
@@ -123,7 +123,7 @@ export const questions = {
       explanation: null,
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/deploy-led-lighting#overview",
-      infographic: null,
+      visual: null,
       category: "builtEnvironment",
     },
     {
@@ -140,7 +140,7 @@ export const questions = {
       explanation: null,
       source: "energy.gov",
       sourceUrl: "https://www.energy.gov/sites/default/files/2021-08/ES-EE%20Lighting_080921_0.pdf",
-      infographic: "75%",
+      visual: "75_",
       category: "builtEnvironment",
     },
     {
@@ -157,7 +157,7 @@ export const questions = {
       explanation: null,
       source: "energy.gov",
       sourceUrl: "https://www.energy.gov/energysaver/passive-solar-home-design",
-      infographic: "snowflake",
+      visual: "snowflake",
       category: "builtEnvironment",
     },
     {
@@ -174,7 +174,7 @@ export const questions = {
       explanation: null,
       source: null,
       sourceUrl: null,
-      infographic: "air-conditioning",
+      visual: "air-conditioning",
       category: "builtEnvironment",
     },
     {
@@ -191,7 +191,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/ac-is-not-the-answer-here%E2%80%99s-what-is",
-      infographic: "air-conditioning",
+      visual: "air-conditioning",
       category: "builtEnvironment",
     },
   ],
@@ -211,7 +211,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/what-are-the-7-r%E2%80%99s-of-circularity",
-      infographic: "recycle",
+      visual: "recycle",
       category: "circularEconomy",
     },
     {
@@ -228,7 +228,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/what-are-the-7-r%E2%80%99s-of-circularity",
-      infographic: "recycle",
+      visual: "recycle",
       category: "circularEconomy",
     },
     {
@@ -245,7 +245,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/what-are-the-7-r%E2%80%99s-of-circularity",
-      infographic: "recycle",
+      visual: "recycle",
       category: "circularEconomy",
     },
     {
@@ -262,7 +262,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/what-are-the-7-r%E2%80%99s-of-circularity",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "circularEconomy",
     },
     {
@@ -279,7 +279,7 @@ export const questions = {
       explanation: null,
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/increase-recycling",
-      infographic: "metal",
+      visual: "metal",
       category: "circularEconomy",
     },
     {
@@ -296,7 +296,7 @@ export const questions = {
       explanation: null,
       source: "nepis.epa.gov",
       sourceUrl: "https://nepis.epa.gov/Exe/ZyPURL.cgi",
-      infographic: "pet-1",
+      visual: "pet-1",
       category: "circularEconomy",
     },
     {
@@ -313,7 +313,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/recycle/frequent-questions-recycling",
-      infographic: "recycle",
+      visual: "recycle",
       category: "circularEconomy",
     },
     {
@@ -330,7 +330,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/recycle/frequent-questions-recycling",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -347,7 +347,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/recycle/frequent-questions-recycling",
-      infographic: "recycle",
+      visual: "recycle",
       category: "circularEconomy",
     },
     {
@@ -364,7 +364,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/smm/sustainable-materials-management-basics",
-      infographic: "upcyle",
+      visual: "upcyle",
       category: "circularEconomy",
     },
     {
@@ -381,7 +381,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/smm/sustainable-materials-management-basics",
-      infographic: "downcycle",
+      visual: "downcycle",
       category: "circularEconomy",
     },
     {
@@ -398,7 +398,7 @@ export const questions = {
       explanation: "Plastic production has grown rapidly through packaging, consumer goods and construction. Short product lifespans generate enormous waste volumes that are difficult to collect, recycle and manage sustainably.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/data/insights/data-explainers/2025/05/stemming-plastic-pollution-to-protect-the-ocean.html",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -415,7 +415,7 @@ export const questions = {
       explanation: "Plastic recycling remains limited because waste is difficult to collect, sort and process. Contamination and inadequate infrastructure mean much plastic is landfilled, incinerated or leaked into nature.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/policy-scenarios-for-eliminating-plastic-pollution-by-2040_76400890-en.html",
-      infographic: "9.50%",
+      visual: "9.50_",
       category: "circularEconomy",
     },
     {
@@ -432,7 +432,7 @@ export const questions = {
       explanation: "Limited collection and recycling systems cannot handle plastic waste volumes. Consequently, large quantities enter landfills, are burned or improperly disposed of, potentially polluting ecosystems and waterways.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en/full-report/component-6.html",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -449,7 +449,7 @@ export const questions = {
       explanation: "Ocean currents concentrate floating plastic into vast accumulation zones. The Garbage Patch is not a solid island; its estimated 1.6 million km² represents a dispersed area of debris.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41598-018-22939-w",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -466,7 +466,7 @@ export const questions = {
       explanation: "Rainwater carries improperly discarded plastic into rivers, which transport debris towards oceans. Poor waste management and littering contribute significantly, although much plastic also accumulates within rivers.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/2022/02/global-plastics-outlook_a653d1c9/full-report/component-7.html",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -483,7 +483,7 @@ export const questions = {
       explanation: "Plastic pollution harms aquatic life through ingestion and entanglement. Animals mistake plastic for food, risking injuries and starvation, while discarded debris can trap or suffocate marine organisms.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/environmental-outlook-on-the-triple-planetary-crisis_257ffbb6-en/full-report/motivation-analytical-framework-and-overview-of-the-environmental-outlook_873e28fb.html",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -500,7 +500,7 @@ export const questions = {
       explanation: "Plastic pollution damages aquatic ecosystems through ingestion, entanglement and habitat destruction. Plastic can injure digestive systems, restrict movement or breathing, and smother habitats providing marine life with food and shelter.",
       source: "response.restoration.noaa.gov",
       sourceUrl: "https://response.restoration.noaa.gov/node/2424",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "circularEconomy",
     },
     {
@@ -517,7 +517,7 @@ export const questions = {
       explanation: "Sea turtles: Mistake plastic bags for jellyfish, risking intestinal blockages and entanglement.\n\nSeabirds and mammals: Ingest plastic or become trapped in discarded fishing gear.\n\nFish and other organisms: Ingest microplastics, introducing particles into aquatic food webs.",
       source: "oceanservice.noaa.gov",
       sourceUrl: "https://oceanservice.noaa.gov/education/tutorial-coastal/marine-debris/md06.html",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "circularEconomy",
     },
     {
@@ -534,7 +534,7 @@ export const questions = {
       explanation: "Preventing plastic entering waterways protects aquatic life. Reducing single-use plastics, improving waste management and organising clean-ups limit pollution and reduce animals' risks of ingestion and entanglement.",
       source: "unep.org",
       sourceUrl: "https://www.unep.org/interactives/pollution-to-solution/?lang=EN",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "circularEconomy",
     },
     {
@@ -551,7 +551,7 @@ export const questions = {
       explanation: "Aquatic organisms ingest microplastics, introducing particles into food chains. Microplastics have been detected in seafood, including fish and mussels, although human health effects remain under investigation.",
       source: "efsa.europa.eu",
       sourceUrl: "https://www.efsa.europa.eu/en/topics/microplastics-and-nanoplastics-food",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -568,7 +568,7 @@ export const questions = {
       explanation: "Certain bacteria store carbon and energy as biodegradable PHAs. Feeding them organic waste, including coffee grounds and agricultural residues, produces bioplastics while reducing petroleum-based material dependence.",
       source: "sciencedirect.com",
       sourceUrl: "https://www.sciencedirect.com/science/article/abs/pii/S0141813025009079",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -585,7 +585,7 @@ export const questions = {
       explanation: "Certain bacteria convert organic waste, including coffee grounds, agricultural residues and used oils, into biodegradable polymers, creating useful materials while reducing reliance on fossil fuels.",
       source: "sciencedirect.com",
       sourceUrl: "https://www.sciencedirect.com/science/article/abs/pii/S0921344923003014",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -602,7 +602,7 @@ export const questions = {
       explanation: "Bacteria-produced bioplastics require specialised cultivation and processing. Scaling production while maintaining competitive costs and consistent quality remains challenging compared with conventional plastics, which have established manufacturing processes.",
       source: "sciencedirect.com",
       sourceUrl: "https://www.sciencedirect.com/science/article/abs/pii/S0141813025009079",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -619,7 +619,7 @@ export const questions = {
       explanation: "Unlike conventional plastics that can persist for decades, PHAs biodegrade through microbial activity under suitable conditions, making them promising alternatives for reducing long-term plastic pollution.",
       source: "sciencedirect.com",
       sourceUrl: "https://www.sciencedirect.com/science/article/pii/S0141813025100858",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -636,7 +636,7 @@ export const questions = {
       explanation: "Ideonella sakaiensis produces PETase and MHETase enzymes that break down PET plastic into smaller components. Scientists are working to improve this process for industrial applications.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41564-023-01529-1",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -653,7 +653,7 @@ export const questions = {
       explanation: "Ideonella sakaiensis uses PETase and MHETase enzymes to break PET into chemical building blocks, offering a potential biological solution for plastic waste from bottles and packaging.",
       source: "science.org",
       sourceUrl: "https://www.science.org/doi/10.1126/science.aad6359",
-      infographic: "pet-1",
+      visual: "pet-1",
       category: "circularEconomy",
     },
     {
@@ -670,7 +670,7 @@ export const questions = {
       explanation: "Some fungi produce extracellular enzymes that help break down plastic polymers. However, degradation varies depending on plastic type, fungal species and environmental conditions.",
       source: "pmc.ncbi.nlm.nih.gov",
       sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10991219/",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -687,7 +687,7 @@ export const questions = {
       explanation: "Although battery production creates upfront emissions, electric cars generally produce fewer lifetime emissions because efficient electric motors require less energy, particularly as electricity becomes renewable.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2024/outlook-for-emissions-reductions",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -704,7 +704,7 @@ export const questions = {
       explanation: "A vehicle's environmental impact spans its entire lifecycle, including raw material extraction, manufacturing, fuel or electricity production, driving, disposal and recycling. Assessing every stage reveals total emissions.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/data-and-statistics/data-tools/ev-life-cycle-assessment-calculator",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -721,7 +721,7 @@ export const questions = {
       explanation: "LED manufacturing creates emissions through energy-intensive processes and material extraction. However, longer lifespans and lower electricity consumption generally outweigh higher production impacts over time.",
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/deploy-led-lighting",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
     {
@@ -738,7 +738,7 @@ export const questions = {
       explanation: "LEDs require less electricity for equivalent brightness, reducing power generation and associated greenhouse-gas emissions, particularly in electricity systems heavily dependent on fossil fuels.",
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/deploy-led-lighting",
-      infographic: null,
+      visual: null,
       category: "circularEconomy",
     },
   ],
@@ -758,7 +758,7 @@ export const questions = {
       explanation: null,
       source: "unece.org",
       sourceUrl: "https://unece.org/sites/default/files/2021-11/LCA_final.pdf",
-      infographic: "nuclear",
+      visual: "nuclear",
       category: "energy",
     },
     {
@@ -775,7 +775,7 @@ export const questions = {
       explanation: null,
       source: null,
       sourceUrl: null,
-      infographic: null,
+      visual: null,
       category: "energy",
     },
     {
@@ -792,7 +792,7 @@ export const questions = {
       explanation: null,
       source: "ember-energy.org",
       sourceUrl: "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
-      infographic: "57%",
+      visual: "57_",
       category: "energy",
     },
     {
@@ -809,7 +809,7 @@ export const questions = {
       explanation: null,
       source: "eia.gov",
       sourceUrl: "https://www.eia.gov/tools/faqs/faq.php",
-      infographic: "220",
+      visual: "220",
       category: "energy",
     },
     {
@@ -826,7 +826,7 @@ export const questions = {
       explanation: null,
       source: "globalenergymonitor.org",
       sourceUrl: "https://globalenergymonitor.org/projects/global-coal-plant-tracker",
-      infographic: "2400",
+      visual: "2400",
       category: "energy",
     },
     {
@@ -843,7 +843,7 @@ export const questions = {
       explanation: null,
       source: "ember-energy.org",
       sourceUrl: "https://ember-energy.org/latest-insights/global-electricity-review-2026",
-      infographic: "43%",
+      visual: "43_",
       category: "energy",
     },
     {
@@ -860,7 +860,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf",
-      infographic: null,
+      visual: null,
       category: "energy",
     },
     {
@@ -877,7 +877,7 @@ export const questions = {
       explanation: "Incandescent bulbs waste electricity as heat rather than light. LEDs convert more electricity into visible light, requiring less energy to produce the same brightness.",
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/deploy-led-lighting",
-      infographic: null,
+      visual: null,
       category: "energy",
     },
   ],
@@ -897,7 +897,7 @@ export const questions = {
       explanation: null,
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/forests-and-deforestation",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -914,7 +914,7 @@ export const questions = {
       explanation: null,
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/beef-production-in-brazil-has-been-the-largest-driver-of-global-deforestation-in-recent-decades",
-      infographic: "41%",
+      visual: "41_",
       category: "foodAgriculture",
     },
     {
@@ -931,7 +931,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: "methane-ch4",
+      visual: "methane-ch4",
       category: "foodAgriculture",
     },
     {
@@ -948,7 +948,7 @@ export const questions = {
       explanation: null,
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/environmental-impacts-of-food",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -965,7 +965,7 @@ export const questions = {
       explanation: null,
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/environmental-impacts-of-food",
-      infographic: "cow",
+      visual: "cow",
       category: "foodAgriculture",
     },
     {
@@ -982,7 +982,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/holiday-spotlight-food-waste",
-      infographic: "33%-fraction",
+      visual: "33_-fraction",
       category: "foodAgriculture",
     },
     {
@@ -999,7 +999,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1016,7 +1016,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1033,7 +1033,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: "8-10%",
+      visual: "8-10_",
       category: "foodAgriculture",
     },
     {
@@ -1050,7 +1050,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1067,7 +1067,7 @@ export const questions = {
       explanation: null,
       source: "unep.org",
       sourceUrl: "https://www.unep.org/resources/report/unep-food-waste-index-report-2024",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1084,7 +1084,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: "24%",
+      visual: "24_",
       category: "foodAgriculture",
     },
     {
@@ -1101,7 +1101,7 @@ export const questions = {
       explanation: null,
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/environmental-impacts-of-food",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1118,7 +1118,7 @@ export const questions = {
       explanation: null,
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/vegetarian-vegan",
-      infographic: "5%",
+      visual: "5_",
       category: "foodAgriculture",
     },
     {
@@ -1135,7 +1135,7 @@ export const questions = {
       explanation: "Unlike terrestrial crops, seaweed grows in seawater without freshwater irrigation. However, its growth still depends on sunlight, nutrients, temperature and suitable environmental conditions.",
       source: "fisheries.noaa.gov",
       sourceUrl: "https://www.fisheries.noaa.gov/national/aquaculture/seaweed-aquaculture",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1152,7 +1152,7 @@ export const questions = {
       explanation: "Seaweed can benefit the climate by replacing foods requiring more land, freshwater or greenhouse-gas emissions. However, its benefits depend on the food replaced and production methods.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41598-024-65408-3",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1169,7 +1169,7 @@ export const questions = {
       explanation: "Seaweed absorbs nitrogen and phosphorus from seawater, potentially reducing excess coastal nutrients. However, effectiveness depends on farming location, seaweed species and cultivation scale.",
       source: "fisheries.noaa.gov",
       sourceUrl: "https://www.fisheries.noaa.gov/national/aquaculture/seaweed-aquaculture",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1186,7 +1186,7 @@ export const questions = {
       explanation: "Seaweed absorbs CO₂ while growing, but this does not guarantee permanent carbon removal. Consumption and decomposition can eventually return much of its stored carbon to the atmosphere.",
       source: "pubmed.ncbi.nlm.nih.gov",
       sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/38309363/",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1203,7 +1203,7 @@ export const questions = {
       explanation: "Seaweed's overall climate impact depends on the entire production system. Food substitution determines potential savings, while cultivation, processing, drying and transportation generate emissions.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41598-024-65408-3",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "foodAgriculture",
     },
     {
@@ -1220,7 +1220,7 @@ export const questions = {
       explanation: "Seaweed offers potential climate benefits, but uncertainties remain around lifecycle emissions, scalability, carbon storage and ecological impacts. It should therefore not be considered a guaranteed climate solution.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41893-022-01044-x",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1237,7 +1237,7 @@ export const questions = {
       explanation: "Seaweed farms are exposed to the same changing ocean conditions as natural marine ecosystems. Warming, marine heatwaves, storms, disease, and grazing organisms can all affect seaweed growth and farm productivity.",
       source: "frontiersin.org",
       sourceUrl: "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1483330/full",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "foodAgriculture",
     },
     {
@@ -1254,7 +1254,7 @@ export const questions = {
       explanation: "Seaweed provides food, alternative products, potential agricultural land savings and nutrient removal from seawater. However, these environmental benefits depend on farming methods and location.",
       source: "fisheries.noaa.gov",
       sourceUrl: "https://www.fisheries.noaa.gov/national/aquaculture/seaweed-aquaculture",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "foodAgriculture",
     },
     {
@@ -1271,7 +1271,7 @@ export const questions = {
       explanation: "Replacing high-emission foods with seaweed could provide greater climate benefits than replacing lower-emission foods. Nutritional value and replacement quantities also influence environmental assessments.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41598-024-65408-3",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1288,7 +1288,7 @@ export const questions = {
       explanation: "Seaweed species have specific environmental requirements. Ocean warming and marine heatwaves can make farming locations unsuitable and threaten productivity.",
       source: "frontiersin.org",
       sourceUrl: "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1483330/full",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1305,7 +1305,7 @@ export const questions = {
       explanation: "Seaweed farming avoids some terrestrial agricultural impacts but still creates emissions through boats, equipment, materials, energy consumption, processing and transportation.",
       source: "sciencedirect.com",
       sourceUrl: "https://www.sciencedirect.com/science/article/pii/S2352550924001301",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1322,7 +1322,7 @@ export const questions = {
       explanation: "Continuously flooded rice paddies create oxygen-poor soil conditions, encouraging microorganisms to produce methane while decomposing organic matter. Water management can therefore reduce agricultural emissions.",
       source: "drawdown.org",
       sourceUrl: "https://drawdown.org/explorer/improve-rice-production",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1339,7 +1339,7 @@ export const questions = {
       explanation: "Alternate Wetting and Drying (AWD) allows rice fields to drain before irrigation resumes. This reduces continuous flooding, limiting methane production while saving irrigation water.",
       source: "fao.org",
       sourceUrl: "https://www.fao.org/family-farming/detail/en/c/1618095/",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1356,7 +1356,7 @@ export const questions = {
       explanation: "AWD primarily targets methane (CH₄), produced in oxygen-poor flooded soils. Periodically draining rice fields introduces oxygen, reducing methane-producing microbial activity.",
       source: "pubmed.ncbi.nlm.nih.gov",
       sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/39625221/",
-      infographic: "methane-ch4",
+      visual: "methane-ch4",
       category: "foodAgriculture",
     },
     {
@@ -1373,7 +1373,7 @@ export const questions = {
       explanation: "Researchers are investigating several approaches beyond water management, including rice cultivars with lower methane emissions. Other potential approaches include improved nutrient management, soil management, residue management, and changes to irrigation practices.",
       source: "onlinelibrary.wiley.com",
       sourceUrl: "https://onlinelibrary.wiley.com/doi/10.1155/ioa/3225822",
-      infographic: null,
+      visual: null,
       category: "foodAgriculture",
     },
     {
@@ -1390,7 +1390,7 @@ export const questions = {
       explanation: "Methane has a stronger warming effect than CO₂ over 100 years but remains atmospheric for less time. Reducing rice cultivation emissions can therefore support near-term climate mitigation.",
       source: "fao.org",
       sourceUrl: "https://www.fao.org/climate-change/cross-cutting-areas/farm---fao-actions-for-reduction-of-methane",
-      infographic: "methane-ch4",
+      visual: "methane-ch4",
       category: "foodAgriculture",
     },
     {
@@ -1407,7 +1407,7 @@ export const questions = {
       explanation: "Rice does not require continuous flooding throughout its growing cycle. Properly implemented AWD can maintain yields, although results depend on soil, climate, water management, cultivar and drying conditions.",
       source: "sciencedirect.com",
       sourceUrl: "https://www.sciencedirect.com/science/article/abs/pii/S0378429024003563",
-      infographic: "seeds",
+      visual: "seeds",
       category: "foodAgriculture",
     },
   ],
@@ -1427,7 +1427,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-2/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1444,7 +1444,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1461,7 +1461,7 @@ export const questions = {
       explanation: null,
       source: "scientificamerican.com",
       sourceUrl: "https://www.scientificamerican.com/article/9-boundaries-keep-earth-livable-weve-breached-7-of-them/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1478,7 +1478,7 @@ export const questions = {
       explanation: null,
       source: "scientificamerican.com",
       sourceUrl: "https://www.scientificamerican.com/article/9-boundaries-keep-earth-livable-weve-breached-7-of-them/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1495,7 +1495,7 @@ export const questions = {
       explanation: null,
       source: "nasa.gov",
       sourceUrl: "https://www.nasa.gov/news-release/nasa-releases-global-temperature-data",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1512,7 +1512,7 @@ export const questions = {
       explanation: null,
       source: "nasa.gov",
       sourceUrl: "https://www.nasa.gov/news-release/nasa-releases-global-temperature-data",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1529,7 +1529,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/gmi/importance-methane",
-      infographic: "methane-ch4",
+      visual: "methane-ch4",
       category: "fundamentals",
     },
     {
@@ -1546,7 +1546,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/gmi/importance-methane",
-      infographic: "methane-ch4",
+      visual: "methane-ch4",
       category: "fundamentals",
     },
     {
@@ -1563,7 +1563,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/gmi/importance-methane",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1580,7 +1580,7 @@ export const questions = {
       explanation: null,
       source: "science.nasa.gov",
       sourceUrl: "https://science.nasa.gov/earth/climate-change/steamy-relationships-how-atmospheric-water-vapor-amplifies-earths-greenhouse-effect/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1597,7 +1597,7 @@ export const questions = {
       explanation: null,
       source: "science.nasa.gov",
       sourceUrl: "https://science.nasa.gov/earth/climate-change/steamy-relationships-how-atmospheric-water-vapor-amplifies-earths-greenhouse-effect/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1614,7 +1614,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/ac-is-not-the-answer-here%E2%80%99s-what-is",
-      infographic: "methane-ch4",
+      visual: "methane-ch4",
       category: "fundamentals",
     },
     {
@@ -1631,7 +1631,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/stories-1/f/ac-is-not-the-answer-here%E2%80%99s-what-is",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1648,7 +1648,7 @@ export const questions = {
       explanation: null,
       source: "unep.org",
       sourceUrl: "https://www.unep.org/ozonaction/who-we-are/about-montreal-protocol",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1665,7 +1665,7 @@ export const questions = {
       explanation: null,
       source: "oceanservice.noaa.gov",
       sourceUrl: "https://oceanservice.noaa.gov/facts/eutrophication.html",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1682,7 +1682,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/",
-      infographic: "5.60%",
+      visual: "5.60_",
       category: "fundamentals",
     },
     {
@@ -1699,7 +1699,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/",
-      infographic: "14.80%",
+      visual: "14.80_",
       category: "fundamentals",
     },
     {
@@ -1716,7 +1716,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/",
-      infographic: "23.40%",
+      visual: "23.40_",
       category: "fundamentals",
     },
     {
@@ -1733,7 +1733,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/",
-      infographic: "22.00%",
+      visual: "22.00_",
       category: "fundamentals",
     },
     {
@@ -1750,7 +1750,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/",
-      infographic: "23.90%",
+      visual: "23.90_",
       category: "fundamentals",
     },
     {
@@ -1767,7 +1767,7 @@ export const questions = {
       explanation: null,
       source: "unfccc.int",
       sourceUrl: "https://unfccc.int/process-and-meetings/the-paris-agreement",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1784,7 +1784,7 @@ export const questions = {
       explanation: null,
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/gmi/importance-methane",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1801,7 +1801,7 @@ export const questions = {
       explanation: null,
       source: "science.nasa.gov",
       sourceUrl: "https://science.nasa.gov/earth/climate-change/steamy-relationships-how-atmospheric-water-vapor-amplifies-earths-greenhouse-effect/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1818,7 +1818,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-2",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1835,7 +1835,7 @@ export const questions = {
       explanation: null,
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-2",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1852,7 +1852,7 @@ export const questions = {
       explanation: "A 2023 study estimated climate change causes $143 billion in annual damages, equivalent to $16 million hourly, with 63% of costs linked to human loss of life.",
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41467-023-41888-1",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1869,7 +1869,7 @@ export const questions = {
       explanation: "Climate change is known as a “threat multiplier” because it worsens existing social, economic and environmental challenges, increasing the risk of instability and conflict.",
       source: "councilonstrategicrisks.org",
       sourceUrl: "https://councilonstrategicrisks.org/wp-content/uploads/2023/01/38-CCThreatMultiplier.pdf",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1886,7 +1886,7 @@ export const questions = {
       explanation: "Climate tipping points are critical thresholds beyond which major and potentially irreversible changes in the Earth's climate system may occur. The risk increases significantly as global warming rises, particularly around 1.5°C.",
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/syr/longer-report/?trk=public_post-text&utm",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1903,7 +1903,7 @@ export const questions = {
       explanation: "Tipping points are critical thresholds where even small additional changes can trigger major, potentially irreversible shifts in the climate system, such as ice-sheet collapse or rainforest dieback.",
       source: "esa.int",
       sourceUrl: "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Space_for_our_climate/Understanding_climate_tipping_points",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1920,7 +1920,7 @@ export const questions = {
       explanation: "Climate change affects agriculture, biodiversity and weather patterns through rising temperatures, changing rainfall, ecosystem disruption and more frequent extreme weather events. Therefore, none of the listed areas is unaffected.",
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg2/chapter/technical-summary/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1937,7 +1937,7 @@ export const questions = {
       explanation: "Rising temperatures allow the atmosphere to hold more moisture (around 7% per 1°C warming). This causes heavier downpours and makes extreme rainfall events more frequent and intense.",
       source: "spiral.imperial.ac.uk",
       sourceUrl: "https://spiral.imperial.ac.uk/server/api/core/bitstreams/627ce5e5-a6c4-4474-89f1-d3c0b6a472c9/content",
-      infographic: "52%",
+      visual: "52_",
       category: "fundamentals",
     },
     {
@@ -1954,7 +1954,7 @@ export const questions = {
       explanation: "The EU's 2025 wildfire season was its most destructive on record, burning over 1 million hectares across 25 countries, nearly twice the 2006–2024 annual average.",
       source: "joint-research-centre.ec.europa.eu",
       sourceUrl: "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-was-eus-most-destructive-wildfire-season-record-2026-03-31_en?prefLang=nl&utm_",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1971,7 +1971,7 @@ export const questions = {
       explanation: "Rising temperatures make heatwaves more frequent, longer and intense. This exposes people to more dangerously hot days, increasing the risks of dehydration, heatstroke and other health problems.",
       source: "spiral.imperial.ac.uk",
       sourceUrl: "https://spiral.imperial.ac.uk/server/api/core/bitstreams/627ce5e5-a6c4-4474-89f1-d3c0b6a472c9/content",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -1988,7 +1988,7 @@ export const questions = {
       explanation: "Climate change disproportionately affects poorer and vulnerable communities, despite their lower emissions contributions. Climate justice addresses these inequalities by promoting fair distribution of climate responsibilities, resources and support.",
       source: "un.org",
       sourceUrl: "https://www.un.org/sustainabledevelopment/blog/2019/05/climate-justice/",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
     {
@@ -2005,7 +2005,7 @@ export const questions = {
       explanation: "Walking, cycling and public transport reduce reliance on private cars, lowering fuel consumption and greenhouse gas emissions. Changing everyday travel habits helps reduce transport's significant contribution to global emissions.",
       source: "unep.org",
       sourceUrl: "https://www.unep.org/topics/climate-action",
-      infographic: null,
+      visual: null,
       category: "fundamentals",
     },
   ],
@@ -2025,7 +2025,7 @@ export const questions = {
       explanation: null,
       source: "worldwildlife.org",
       sourceUrl: "https://www.worldwildlife.org/about/",
-      infographic: null,
+      visual: null,
       category: "scienceBiodiversity",
     },
     {
@@ -2042,7 +2042,7 @@ export const questions = {
       explanation: null,
       source: "nature.com",
       sourceUrl: "https://www.nature.com/articles/s41586-025-09385-1",
-      infographic: null,
+      visual: null,
       category: "scienceBiodiversity",
     },
     {
@@ -2059,7 +2059,7 @@ export const questions = {
       explanation: null,
       source: "overshoot.footprintnetwork.org",
       sourceUrl: "https://overshoot.footprintnetwork.org/",
-      infographic: null,
+      visual: null,
       category: "scienceBiodiversity",
     },
     {
@@ -2076,7 +2076,7 @@ export const questions = {
       explanation: null,
       source: "footprintnetwork.org",
       sourceUrl: "https://footprintnetwork.org/2026/01/15/country-overshoot-days-2026/",
-      infographic: null,
+      visual: null,
       category: "scienceBiodiversity",
     },
   ],
@@ -2096,7 +2096,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/the-climate-literate-guide-to-food-waste",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2113,7 +2113,7 @@ export const questions = {
       explanation: null,
       source: "atag.org",
       sourceUrl: "https://atag.org/media/gw5cgzzh/fact-sheet_2_aviation-and-climate-change.pdf",
-      infographic: "2.50%",
+      visual: "2.50_",
       category: "transportation",
     },
     {
@@ -2130,7 +2130,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/pros-and-contrails",
-      infographic: "20%",
+      visual: "20_",
       category: "transportation",
     },
     {
@@ -2147,7 +2147,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/pros-and-contrails",
-      infographic: "4%",
+      visual: "4_",
       category: "transportation",
     },
     {
@@ -2164,7 +2164,7 @@ export const questions = {
       explanation: null,
       source: "climateliterate.com",
       sourceUrl: "https://climateliterate.com/f/pros-and-contrails",
-      infographic: "50%",
+      visual: "50_",
       category: "transportation",
     },
     {
@@ -2181,7 +2181,7 @@ export const questions = {
       explanation: null,
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/energy-efficiency-2025/transport",
-      infographic: "65%",
+      visual: "65_",
       category: "transportation",
     },
     {
@@ -2198,7 +2198,7 @@ export const questions = {
       explanation: null,
       source: "eia.gov",
       sourceUrl: "https://www.eia.gov/tools/faqs/faq.php?id=427&t=3",
-      infographic: "60%",
+      visual: "60_",
       category: "transportation",
     },
     {
@@ -2215,7 +2215,7 @@ export const questions = {
       explanation: "Transport produced approximately 23% of global energy-related CO₂ emissions in 2019, mainly from burning fossil fuels in vehicles, ships and aircraft, highlighting the importance of decarbonisation.",
       source: "ipcc.ch",
       sourceUrl: "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-10/",
-      infographic: "23%",
+      visual: "23_",
       category: "transportation",
     },
     {
@@ -2232,7 +2232,7 @@ export const questions = {
       explanation: "Europe's transport emissions declined through improved vehicle efficiency, stricter standards and lower-emission technologies, demonstrating how policies and innovation can reduce emissions despite growing transport demand.",
       source: "un.org",
       sourceUrl: "https://www.un.org/sites/un2.un.org/files/media_gstc/FACT_SHEET_Climate_Change.pdf",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2249,7 +2249,7 @@ export const questions = {
       explanation: "Lockdowns and travel restrictions reduced flights, road traffic and commuting. Because transport relies heavily on fossil fuels, reduced mobility temporarily lowered fuel consumption and CO₂ emissions.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-energy-review-2021",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2266,7 +2266,7 @@ export const questions = {
       explanation: "Nepal encourages electric vehicle imports through policies and tax incentives. High fossil-fuel import dependence and opportunities to use domestic hydropower for transport further support EV adoption.",
       source: "econjournals.com",
       sourceUrl: "https://econjournals.com/index.php/ijeep/article/view/18634",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2283,7 +2283,7 @@ export const questions = {
       explanation: "China leads the global EV market through government support, large-scale manufacturing, competitive prices and investment in battery technology and charging infrastructure, accelerating accessibility and adoption.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2025/executive-summary",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2300,7 +2300,7 @@ export const questions = {
       explanation: "Norway's EV incentives, extensive charging network and consumer confidence support electric SUV adoption. Tesla's range, Supercharger access, performance, spacious interiors and competitive pricing particularly attract Norwegian buyers.",
       source: "ofv.no",
       sourceUrl: "https://ofv.no/bilsalget/bilsalget-i-juni-2026",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2317,7 +2317,7 @@ export const questions = {
       explanation: "Norway's high EV adoption is driven by government incentives, including electric-car tax advantages and higher fossil-fuel vehicle taxes, making electric cars financially attractive to consumers.",
       source: "elbil.no",
       sourceUrl: "https://elbil.no/english/norwegian-ev-market/",
-      infographic: "88.90%",
+      visual: "88.90_",
       category: "transportation",
     },
     {
@@ -2334,7 +2334,7 @@ export const questions = {
       explanation: "Falling battery costs, expanding charging infrastructure and government support have accelerated EV sales. China alone sold over 11 million electric cars in 2024, nearly two-thirds of global sales.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2025/executive-summary",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2351,7 +2351,7 @@ export const questions = {
       explanation: "Unlike trains and ships, road vehicles carry fewer passengers or goods per journey and rely heavily on petrol and diesel. Their enormous global numbers produce substantial combined emissions.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/energy-system/transport",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2368,7 +2368,7 @@ export const questions = {
       explanation: "COVID-19 lockdowns dramatically reduced commuting, tourism, flights and international travel. With fewer people and goods moving, demand for transport fuels fell, leading to a temporary decline in global emissions.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-energy-review-2021/co2-emissions",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2385,7 +2385,7 @@ export const questions = {
       explanation: "China offers diverse charging options, including overnight home charging, public fast-charging networks for longer journeys and battery-swapping stations, allowing drivers to replace depleted batteries without waiting.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2024/outlook-for-electric-vehicle-charging-infrastructure",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "transportation",
     },
     {
@@ -2402,7 +2402,7 @@ export const questions = {
       explanation: "Currently, China has one of the highest shares of fast chargers out of total public charging stock, at around 45%.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2024/outlook-for-electric-vehicle-charging-infrastructure",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2419,7 +2419,7 @@ export const questions = {
       explanation: "San Marino has the highest vehicle ownership rate in the world, with more than 1,600 registered vehicles per 1,000 people (including cars and other motor vehicles). This is possible because many households own multiple vehicles.",
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/grapher/registered-vehicles-per-1000-people",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2436,7 +2436,7 @@ export const questions = {
       explanation: "Rail travel is among the lowest-emission motorized transport options per passenger-kilometre, especially when powered by electricity.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/the-future-of-rail",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2453,7 +2453,7 @@ export const questions = {
       explanation: "Walking and cycling require no fossil fuels during use and produce virtually no direct greenhouse gas emissions. They also avoid the energy consumption and pollution associated with motorised transport.",
       source: "ourworldindata.org",
       sourceUrl: "https://ourworldindata.org/travel-carbon-footprint",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2470,7 +2470,7 @@ export const questions = {
       explanation: "Car-sharing distributes energy use and emissions across passengers, reducing per-person emissions and consumption while easing traffic congestion and reducing the need for parking spaces.",
       source: "eea.europa.eu",
       sourceUrl: "https://www.eea.europa.eu/en/analysis/publications/rail-and-waterborne-best-for-low-carbon-motorised-transport",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2487,7 +2487,7 @@ export const questions = {
       explanation: "Underinflated tyres increase rolling resistance, forcing engines to use more energy. Maintaining correct tyre pressure improves fuel efficiency, reduces fuel costs and lowers CO₂ emissions.",
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/greenvehicles/discover-fuel-saving-tips",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2504,7 +2504,7 @@ export const questions = {
       explanation: "Smooth driving reduces energy wasted through braking and acceleration. Removing excess weight reduces engine demands, while avoiding unnecessary idling prevents fuel consumption when vehicles are stationary.",
       source: "epa.gov",
       sourceUrl: "https://www.epa.gov/greenvehicles/discover-fuel-saving-tips",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "transportation",
     },
     {
@@ -2521,7 +2521,7 @@ export const questions = {
       explanation: "After World War II, rising car ownership and the 1956 Federal-Aid Highway Act accelerated US highway construction and suburban expansion, increasing dependence on private automobiles.",
       source: "highways.dot.gov",
       sourceUrl: "https://highways.dot.gov/highway-history/interstate-system/50th-anniversary/history-interstate-highway-system",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2538,7 +2538,7 @@ export const questions = {
       explanation: "Dense urban layouts, extensive metro and bus networks, and limited parking encourage shared transport. Frequent, connected services make public transport practical for everyday commuting.",
       source: "guinnessworldrecords.com",
       sourceUrl: "https://www.guinnessworldrecords.com/world-records/383325-highest-public-transit-mode-share-city",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2555,7 +2555,7 @@ export const questions = {
       explanation: "Reliable public transport reduces private car use, vehicle numbers and emissions while connecting people to essential opportunities, regardless of whether they own a car.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/sustainable-accessibility-for-all_5c91857c-en.html",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "transportation",
     },
     {
@@ -2572,7 +2572,7 @@ export const questions = {
       explanation: "Convenient, reliable and affordable public transport encourages people to leave cars behind. Frequent services, accessible fares and easy connections reduce waiting times and make shared mobility practical.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/itf-transport-outlook-2021_16826a30-en.html",
-      infographic: "all-of-the-above-star",
+      visual: "all-of-the-above-star",
       category: "transportation",
     },
     {
@@ -2589,7 +2589,7 @@ export const questions = {
       explanation: "EV battery production creates higher initial emissions, but electric vehicles generally produce fewer driving emissions than petrol cars. Lifetime savings can outweigh manufacturing impacts, especially with renewable electricity.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/data-and-statistics/data-tools/ev-life-cycle-assessment-calculator",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2606,7 +2606,7 @@ export const questions = {
       explanation: "Electric vehicles produce no exhaust emissions, but charging electricity may come from fossil fuels or renewables. Cleaner electricity supplies increase their greenhouse-gas savings.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2024",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2623,7 +2623,7 @@ export const questions = {
       explanation: "Larger vehicles require more manufacturing materials and operating energy, increasing emissions. Electric vehicles may also have higher production emissions because larger batteries require additional resources.",
       source: "iea.org",
       sourceUrl: "https://www.iea.org/reports/global-ev-outlook-2024",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2640,7 +2640,7 @@ export const questions = {
       explanation: "Regenerative braking converts some kinetic energy normally lost as heat during braking into electricity, storing it in the battery for later use and improving overall vehicle efficiency.",
       source: "energy.gov",
       sourceUrl: "https://www.energy.gov/cmei/vehicles/articles/fotw-1360-sept-16-2024-typical-ev-87-91-efficient-compared-30-conventional",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2657,7 +2657,7 @@ export const questions = {
       explanation: "Regenerative braking reduces conventional brake use, limiting pad and disc wear. However, less frequent braking allows moisture to accumulate, potentially causing rust and corrosion on brake discs.",
       source: "oecd.org",
       sourceUrl: "https://www.oecd.org/en/publications/non-exhaust-particulate-emissions-from-road-transport_4a4dc6ca-en/full-report/component-8.html",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
     {
@@ -2674,7 +2674,7 @@ export const questions = {
       explanation: "Producing an EV battery creates upfront emissions, but lower driving emissions can offset this difference. The break-even point depends on driving distance, electricity sources and vehicle efficiency.",
       source: "theicct.org",
       sourceUrl: "https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/",
-      infographic: null,
+      visual: null,
       category: "transportation",
     },
   ],

@@ -18,12 +18,59 @@
 //
 // Rows that aren't ready yet (difficulty "---"/blank, or category
 // "Uncategorized"/blank/unknown) are skipped and listed in the output, not errors.
+//
+// VISUALS: the sheet's "Visuals" column names an image in assets/visuals/.
+// They're matched loosely (see visualKey): case, a trailing ".png", and "%"
+// vs "_" don't matter, so "20%" in the sheet finds assets/visuals/20_.png.
+// The script also writes data/visuals.js, the list of images the app bundles.
+// A visual it can't find is a warning, not an error — that question just
+// shows no image.
 
 const fs = require("fs");
 const path = require("path");
 
 const CSV_PATH = path.join(__dirname, "../Climate Questions MASTER SHEET.csv");
 const OUTPUT_PATH = path.join(__dirname, "../data/questions.js");
+const VISUALS_DIR = path.join(__dirname, "../assets/visuals");
+const VISUALS_OUTPUT_PATH = path.join(__dirname, "../data/visuals.js");
+
+// Image types the app's bundler accepts. The extension must be lowercase in
+// the actual filename (".PNG" isn't recognised as an image when bundling).
+const IMAGE_EXTS = [".png", ".jpg", ".jpeg"];
+
+// Turns a sheet cell or an image filename into the same comparable key:
+// "20%" -> "20_", "Ice time capsule.png" -> "ice_time_capsule", "heat" -> "heat".
+function visualKey(name) {
+  let s = name.trim().toLowerCase();
+  const ext = path.extname(s);
+  if (IMAGE_EXTS.includes(ext)) s = s.slice(0, -ext.length);
+  return s.replace(/[^a-z0-9.-]/g, "_");
+}
+
+// Map of key -> actual filename for every image in assets/visuals/.
+function loadVisualFiles(warnings) {
+  const files = {};
+  if (!fs.existsSync(VISUALS_DIR)) return files;
+  for (const file of fs.readdirSync(VISUALS_DIR)) {
+    const ext = path.extname(file);
+    if (!IMAGE_EXTS.includes(ext.toLowerCase())) continue; // .DS_Store etc.
+    if (ext !== ext.toLowerCase()) {
+      warnings.push(
+        `assets/visuals/${file}: rename so the extension is lowercase ("${ext.toLowerCase()}")`,
+      );
+      continue;
+    }
+    const key = visualKey(file);
+    if (files[key]) {
+      warnings.push(
+        `assets/visuals/${file} and ${files[key]} both match "${key}" — keep only one`,
+      );
+      continue;
+    }
+    files[key] = file;
+  }
+  return files;
+}
 
 // Sheet category label -> key used in the app (must match constants/categories.js).
 const CATEGORY_KEYS = {
@@ -131,6 +178,9 @@ function main() {
 
   const errors = [];
   const skipped = [];
+  const visualWarnings = [];
+  const visualFiles = loadVisualFiles(visualWarnings);
+  const usedVisuals = new Set();
   const seenIds = new Map();
   const byCategory = {};
 
@@ -146,7 +196,9 @@ function main() {
     }
     const id = Number(idRaw);
     if (seenIds.has(id)) {
-      errors.push(`Row ${line}: ID ${id} is already used on row ${seenIds.get(id)}`);
+      errors.push(
+        `Row ${line}: ID ${id} is already used on row ${seenIds.get(id)}`,
+      );
       return;
     }
     seenIds.set(id, line);
@@ -178,6 +230,19 @@ function main() {
       return;
     }
 
+    let visual = null;
+    if (get("visuals")) {
+      const key = visualKey(get("visuals"));
+      if (visualFiles[key]) {
+        visual = key;
+        usedVisuals.add(key);
+      } else {
+        visualWarnings.push(
+          `ID ${id}: no image in assets/visuals/ matches "${get("visuals")}"`,
+        );
+      }
+    }
+
     const sourceUrl = get("source").startsWith("http") ? get("source") : null;
     (byCategory[category] ||= []).push({
       id,
@@ -188,7 +253,7 @@ function main() {
       explanation: get("explanation") || null,
       source: sourceUrl ? sourceNameFromUrl(sourceUrl) : get("source") || null,
       sourceUrl,
-      infographic: get("visuals") || null,
+      visual,
       category,
     });
   });
@@ -200,8 +265,13 @@ function main() {
     process.exit(1);
   }
 
-  for (const list of Object.values(byCategory)) list.sort((a, b) => a.id - b.id);
+  for (const list of Object.values(byCategory))
+    list.sort((a, b) => a.id - b.id);
   fs.writeFileSync(OUTPUT_PATH, render(byCategory));
+  fs.writeFileSync(
+    VISUALS_OUTPUT_PATH,
+    renderVisuals(usedVisuals, visualFiles),
+  );
 
   // Summary
   const all = Object.values(byCategory).flat();
@@ -216,12 +286,45 @@ function main() {
   }
   console.log(
     `\n  Missing explanation: ${count((q) => !q.explanation)}` +
-      `   Missing source: ${count((q) => !q.sourceUrl)}`,
+      `   Missing source: ${count((q) => !q.sourceUrl)}` +
+      `   With a visual: ${count((q) => q.visual)}`,
   );
   if (skipped.length) {
     console.log(`\nSkipped ${skipped.length} rows that aren't ready yet:`);
     skipped.forEach((s) => console.log("  - " + s));
   }
+  const unused = Object.keys(visualFiles).filter((k) => !usedVisuals.has(k));
+  if (unused.length) {
+    console.log(
+      `\nImages no question uses yet: ${unused.map((k) => visualFiles[k]).join(", ")}`,
+    );
+  }
+  if (visualWarnings.length) {
+    console.log(
+      `\nVisual warnings (these questions show no image until fixed):`,
+    );
+    visualWarnings.forEach((w) => console.log("  - " + w));
+  }
+}
+
+// data/visuals.js: one require() per image. The bundler only packages images
+// it can see written out in full like this, so the app can't build a path
+// from a variable at runtime — it looks the image up in this list instead.
+function renderVisuals(usedVisuals, visualFiles) {
+  const lines = [...usedVisuals]
+    .sort()
+    .map(
+      (key) =>
+        `  ${JSON.stringify(key)}: require(${JSON.stringify(`../assets/visuals/${visualFiles[key]}`)}),`,
+    );
+  return `// GENERATED FILE — do not edit by hand.
+// Written by scripts/importQuestionsFromCsv.js from the sheet's Visuals column.
+// Maps each question's \`visual\` key to its bundled image.
+
+export const VISUALS = {
+${lines.join("\n")}
+};
+`;
 }
 
 function render(byCategory) {
@@ -239,7 +342,7 @@ ${q.options.map((o) => `        ${str(o)},`).join("\n")}
       explanation: ${str(q.explanation)},
       source: ${str(q.source)},
       sourceUrl: ${str(q.sourceUrl)},
-      infographic: ${str(q.infographic)},
+      visual: ${str(q.visual)},
       category: ${str(q.category)},
     },`,
     );

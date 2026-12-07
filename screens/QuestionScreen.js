@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getShuffledQuestionsByDifficulty } from "../data/questions";
+import { VISUALS } from "../data/visuals";
 import { CATEGORY_INFO } from "../constants/categories";
 import { colors } from "../constants/colors";
 import { fonts } from "../styles/defaultStyles";
@@ -109,6 +110,10 @@ export default function QuestionScreen({ navigation, route }) {
     ? CATEGORY_INFO[currentQuestion.category]
     : null;
   const lifelines = lifelinesFor(difficulty);
+  // The image for this question, or undefined if the sheet gives it none
+  const visualImage = currentQuestion
+    ? VISUALS[currentQuestion.visual]
+    : undefined;
   const handleFiftyFifty = () => {
     if (fiftyFiftyUsed || !currentQuestion) return;
     const wrongIndices = currentQuestion.options
@@ -128,7 +133,7 @@ export default function QuestionScreen({ navigation, route }) {
   };
 
   const handleVisualReveal = () => {
-    if (visualRevealUsed || !currentQuestion) return;
+    if (visualRevealUsed || !visualImage) return;
     setShowVisual(true);
     useVisualReveal();
   };
@@ -267,7 +272,7 @@ export default function QuestionScreen({ navigation, route }) {
                 const isShield = lifeline.key === "shield";
                 const isDisabled =
                   (isFiftyFifty && fiftyFiftyUsed) ||
-                  (isVisualReveal && visualRevealUsed) ||
+                  (isVisualReveal && (visualRevealUsed || !visualImage)) ||
                   (isShield && shieldsLeft <= 0);
                 const badgeCount = isShield ? shieldsLeft : lifeline.count;
                 return (
@@ -325,9 +330,13 @@ export default function QuestionScreen({ navigation, route }) {
             >
               <Text style={styles.modalCloseButtonText}>✕</Text>
             </TouchableOpacity>
-            <View style={styles.visualPlaceholder}>
-              <Text style={styles.visualPlaceholderText}>Visual</Text>
-            </View>
+            {!!visualImage && (
+              <Image
+                source={visualImage}
+                style={styles.visualImage}
+                resizeMode="contain"
+              />
+            )}
           </View>
         </View>
       </Modal>
@@ -423,19 +432,10 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.black,
   },
-  visualPlaceholder: {
-    backgroundColor: colors.grayLight,
+  // Visuals are exported 16:9, so keep that shape at any screen width
+  visualImage: {
     width: "100%",
-    height: 200,
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  visualPlaceholderText: {
-    color: colors.gray,
-    fontSize: 16,
-    fontWeight: "500",
-    fontFamily: fonts.semiBold,
+    aspectRatio: 16 / 9,
   },
 
   // Answer option buttons

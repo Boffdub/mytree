@@ -6,8 +6,10 @@ import {
   TouchableOpacity,
   ScrollView,
   Linking,
+  Image,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { VISUALS } from "../data/visuals";
 import { useGameContext } from "../context/GameContext";
 import { colors } from "../constants/colors";
 import { fonts } from "../styles/defaultStyles";
@@ -202,10 +204,14 @@ export default function AnswerScreen({ navigation, route }) {
                 </View>
               )}
 
-              {/* Infographic Placeholder */}
-              <View style={styles.infographicPlaceholder}>
-                <Text style={styles.infographicText}>Visual</Text>
-              </View>
+              {/* Visual (hidden if the sheet has no visual for this question) */}
+              {!!VISUALS[question.visual] && (
+                <Image
+                  source={VISUALS[question.visual]}
+                  style={styles.visualImage}
+                  resizeMode="contain"
+                />
+              )}
 
               {/* Source (hidden if the sheet has no source for this question) */}
               {!!question.source && (
@@ -457,20 +463,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fonts.bold,
   },
-  infographicPlaceholder: {
-    backgroundColor: colors.grayLight,
+  // Visuals are exported 16:9, so keep that shape at any screen width
+  visualImage: {
     width: "100%",
-    height: 150,
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
+    aspectRatio: 16 / 9,
     marginBottom: 20,
-  },
-  infographicText: {
-    color: colors.gray,
-    fontSize: 16,
-    fontWeight: "500",
-    fontFamily: fonts.semiBold,
   },
   explanationText: {
     fontSize: 16,
