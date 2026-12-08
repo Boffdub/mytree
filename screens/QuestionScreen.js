@@ -331,11 +331,13 @@ export default function QuestionScreen({ navigation, route }) {
               <Text style={styles.modalCloseButtonText}>✕</Text>
             </TouchableOpacity>
             {!!visualImage && (
-              <Image
-                source={visualImage}
-                style={styles.visualImage}
-                resizeMode="contain"
-              />
+              <View style={styles.visualFrame}>
+                <Image
+                  source={visualImage}
+                  style={styles.visualImage}
+                  resizeMode="contain"
+                />
+              </View>
             )}
           </View>
         </View>
@@ -421,6 +423,9 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 16,
     width: "85%",
+    // A Modal covers the whole browser window, not the app's 420px column
+    // (App.js), so cap it to match: 85% of 420 is about 360.
+    maxWidth: 360,
     alignItems: "center",
   },
   modalCloseButton: {
@@ -432,10 +437,17 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.black,
   },
-  // Visuals are exported 16:9, so keep that shape at any screen width
-  visualImage: {
+  // Visuals are exported 16:9. The frame (a plain View) sets that shape; the
+  // Image just fills it. Putting aspectRatio on the Image itself doesn't work
+  // on web: react-native-web gives a bundled image the file's own height
+  // (1080px) by default, and an explicit height beats aspectRatio.
+  visualFrame: {
     width: "100%",
     aspectRatio: 16 / 9,
+  },
+  visualImage: {
+    width: "100%",
+    height: "100%",
   },
 
   // Answer option buttons

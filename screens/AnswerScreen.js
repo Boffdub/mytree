@@ -204,13 +204,20 @@ export default function AnswerScreen({ navigation, route }) {
                 </View>
               )}
 
-              {/* Visual (hidden if the sheet has no visual for this question) */}
-              {!!VISUALS[question.visual] && (
-                <Image
-                  source={VISUALS[question.visual]}
-                  style={styles.visualImage}
-                  resizeMode="contain"
-                />
+              {/* Visual, or a grey placeholder until the sheet gives this
+                  question one (same frame, so the layout doesn't shift) */}
+              {VISUALS[question.visual] ? (
+                <View style={styles.visualFrame}>
+                  <Image
+                    source={VISUALS[question.visual]}
+                    style={styles.visualImage}
+                    resizeMode="contain"
+                  />
+                </View>
+              ) : (
+                <View style={[styles.visualFrame, styles.visualPlaceholder]}>
+                  <Text style={styles.visualPlaceholderText}>Visual</Text>
+                </View>
               )}
 
               {/* Source (hidden if the sheet has no source for this question) */}
@@ -226,28 +233,38 @@ export default function AnswerScreen({ navigation, route }) {
                 </TouchableOpacity>
               )}
 
-              {/* Explanation (hidden until one is written in the sheet) */}
-              {!!question.explanation && (
-                <TouchableOpacity
-                  style={styles.explanationToggle}
-                  onPress={() => setShowExplanation(!showExplanation)}
-                >
-                  <Text style={styles.explanationToggleText}>
-                    Why is this the answer?
-                  </Text>
-                  <Text style={styles.explanationToggleArrow}>
-                    {showExplanation ? "▲" : "▼"}
-                  </Text>
-                </TouchableOpacity>
-              )}
-              {!!question.explanation && showExplanation && (
+              {/* Explanation - always offered; shows a "coming soon" note
+                  until one is written in the sheet */}
+              <TouchableOpacity
+                style={styles.explanationToggle}
+                onPress={() => setShowExplanation(!showExplanation)}
+              >
+                <Text style={styles.explanationToggleText}>
+                  Why is this the answer?
+                </Text>
+                <Text style={styles.explanationToggleArrow}>
+                  {showExplanation ? "▲" : "▼"}
+                </Text>
+              </TouchableOpacity>
+              {showExplanation && (
                 <>
                   <Text style={styles.explanationText}>
                     {question.question}
                   </Text>
-                  <Text style={styles.explanationText}>
-                    {question.explanation}
-                  </Text>
+                  {question.explanation ? (
+                    <Text style={styles.explanationText}>
+                      {question.explanation}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        styles.explanationText,
+                        styles.explanationPlaceholderText,
+                      ]}
+                    >
+                      Explanation coming soon
+                    </Text>
+                  )}
                 </>
               )}
 
@@ -463,11 +480,29 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fonts.bold,
   },
-  // Visuals are exported 16:9, so keep that shape at any screen width
-  visualImage: {
+  // Visuals are exported 16:9. The frame (a plain View) sets that shape; the
+  // Image just fills it. Putting aspectRatio on the Image itself doesn't work
+  // on web: react-native-web gives a bundled image the file's own height
+  // (1080px) by default, and an explicit height beats aspectRatio.
+  visualFrame: {
     width: "100%",
     aspectRatio: 16 / 9,
     marginBottom: 20,
+  },
+  visualImage: {
+    width: "100%",
+    height: "100%",
+  },
+  visualPlaceholder: {
+    backgroundColor: colors.grayLight,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  visualPlaceholderText: {
+    color: colors.gray,
+    fontSize: 16,
+    fontFamily: fonts.semiBold,
   },
   explanationText: {
     fontSize: 16,
@@ -476,6 +511,9 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     lineHeight: 22,
     fontFamily: fonts.regular,
+  },
+  explanationPlaceholderText: {
+    color: colors.gray,
   },
   explanationToggle: {
     flexDirection: "row",
